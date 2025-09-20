@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital ConfVisions – Beyond Metrics 2025</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      perspective: 1000px;
+    }
+
+    .card {
+      background: rgba(20, 20, 20, 0.95);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 0.8s ease;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .card:hover {
+      transform: rotateY(10deg) rotateX(5deg) scale(1.02);
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #ffcc66;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #262626;
+      color: #fff;
+      font-size: 14px;
+      box-shadow: inset 0 0 8px rgba(255, 204, 102, 0.3);
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffcc66, #ff9966);
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 204, 102, 0.6);
+    }
+
+    .confirmation {
+      display: none;
+      text-align: center;
+      animation: fadeIn 1s forwards;
+    }
+
+    .privacy {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #ccc;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="formCard">
+    <h1>🚀 Digital ConfVisions</h1>
+    <h2>Beyond Metrics 2025</h2>
+    <form id="learningForm">
+      <label>First Name</label>
+      <input type="text" name="firstName" placeholder="e.g., Sarah" required>
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="e.g., sarah@example.com" required>
+
+      <label>Your Learning Interests</label>
+      <div>
+        <input type="checkbox" name="interests" value="Digital Marketing"> Digital Marketing & Social Media<br>
+        <input type="checkbox" name="interests" value="Productivity"> Productivity Hacks<br>
+        <input type="checkbox" name="interests" value="Branding"> Personal Branding<br>
+        <input type="checkbox" name="interests" value="Content"> Content Creation<br>
+        <input type="checkbox" name="interests" value="Design"> Basic Design Principles<br>
+        <input type="checkbox" name="interests" value="Mindset"> Mindset & Motivation<br>
+        <input type="checkbox" name="interests" value="Entrepreneurship"> Entrepreneurship<br>
+        <input type="checkbox" name="interests" value="Other"> Other
+      </div>
+
+      <label>Where did you find us?</label>
+      <select name="source">
+        <option value="LinkedIn Post">LinkedIn Post</option>
+        <option value="LinkedIn Ad">LinkedIn Ad</option>
+        <option value="Friend">Friend/Colleague</option>
+        <option value="Social">Other Social Media</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>LinkedIn Profile URL (Optional)</label>
+      <input type="url" name="linkedin" placeholder="e.g., linkedin.com/in/yourprofile">
+
+      <label>
+        <input type="checkbox" required> Yes, I'm excited to join the community & receive updates!
+      </label>
+
+      <button type="submit">Join Our Hub Now!</button>
+    </form>
+
+    <div class="confirmation" id="confirmation">
+      <h2>🎉 Success! You're In!</h2>
+      <p>Your responses have been recorded. We'll keep you posted with insights and updates.</p>
+    </div>
+
+    <div class="privacy">
+      <p>Privacy Policy: We only collect your information to provide free learning resources. Your data is not shared or used for marketing. By submitting, you agree to receive learning updates only.</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('learningForm');
+    const confirmation = document.getElementById('confirmation');
+    const formCard = document.getElementById('formCard');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Collect multiple interests as comma-separated string
+      const selectedInterests = Array.from(form.querySelectorAll('input[name="interests"]:checked')).map(i => i.value).join(', ');
+
+      const formData = new FormData();
+      formData.append('firstName', form.firstName.value);
+      formData.append('email', form.email.value);
+      formData.append('interests', selectedInterests);
+      formData.append('source', form.source.value);
+      formData.append('linkedin', form.linkedin.value);
+
+      // Send data to Google Sheets Web App
+      fetch('YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.text())
+      .then(result => {
+        console.log('Success:', result);
+        form.style.display = 'none';
+        confirmation.style.display = 'block';
+        formCard.style.transform = 'rotateY(180deg)';
+      })
+      .catch(error => console.error('Error!', error.message));
+    });
+  </script>
+</body>
+</html>
